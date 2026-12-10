@@ -284,8 +284,8 @@ router.patch('/:id/checkin', (req, res) => {
 
   const rawItems = req.body?.items;
   const validConditions = ['GOOD', 'MINOR_DAMAGE', 'BROKEN'];
-  if (!Array.isArray(rawItems) || rawItems.length === 0) {
-    res.status(400).json({ message: 'Vui lòng kiểm tra tình trạng từng thiết bị khi nhận lại.' });
+  if (!Array.isArray(rawItems)) {
+    res.status(400).json({ message: 'Vui lòng gửi danh sách kiểm tra thiết bị khi nhận lại.' });
     return;
   }
   const items = rawItems as InspectionItem[];
@@ -324,8 +324,11 @@ router.patch('/:id/checkin', (req, res) => {
         .prepare('SELECT id, equipment_id FROM borrow_details WHERE request_id = ?')
         .all(id) as Array<{ id: number; equipment_id: number }>;
       const expectedIds = new Set(details.map((detail) => detail.equipment_id));
-      if (
-        details.length === 0 ||
+      if (details.length === 0) {
+        if (items.length > 0) {
+          throw new RequestActionError(400, 'Phiếu này không có thiết bị đính kèm.');
+        }
+      } else if (
         expectedIds.size !== details.length ||
         equipmentIds.size !== expectedIds.size ||
         [...equipmentIds].some((equipmentId) => !expectedIds.has(equipmentId))

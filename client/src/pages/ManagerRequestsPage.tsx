@@ -323,7 +323,16 @@ export function ManagerRequestsPage() {
       </div>
 
       {rejecting && (
-        <Modal title={`Từ chối phiếu #${rejecting.id}`} onClose={() => setRejecting(null)}>
+        <Modal
+          title={`Từ chối phiếu #${rejecting.id}`}
+          error={error}
+          conflicts={conflicts}
+          onClose={() => {
+            setRejecting(null);
+            setError('');
+            setConflicts([]);
+          }}
+        >
           <form onSubmit={submitReject} className="space-y-4">
             <label className="block text-sm font-medium text-slate-700">
               Lý do từ chối <span className="text-rose-600">*</span>
@@ -343,7 +352,16 @@ export function ManagerRequestsPage() {
       )}
 
       {checkout && (
-        <Modal title={`Bàn giao thiết bị · Phiếu #${checkout.id}`} onClose={() => setCheckout(null)}>
+        <Modal
+          title={`Bàn giao thiết bị · Phiếu #${checkout.id}`}
+          error={error}
+          conflicts={conflicts}
+          onClose={() => {
+            setCheckout(null);
+            setError('');
+            setConflicts([]);
+          }}
+        >
           <form onSubmit={submitCheckout} className="space-y-4">
             <p className="text-sm text-slate-600">Ghi nhận tình trạng thực tế của từng thiết bị trước khi giao.</p>
             {checkout.details.map((detail, index) => (
@@ -374,9 +392,24 @@ export function ManagerRequestsPage() {
       )}
 
       {checkin && (
-        <Modal title={`Nghiệm thu trả · Phiếu #${checkin.id}`} onClose={() => setCheckin(null)} wide>
+        <Modal
+          title={`Nghiệm thu trả · Phiếu #${checkin.id}`}
+          error={error}
+          conflicts={conflicts}
+          onClose={() => {
+            setCheckin(null);
+            setError('');
+            setConflicts([]);
+          }}
+          wide
+        >
           <form onSubmit={submitCheckin} className="space-y-4">
             <p className="text-sm text-slate-600">Đánh giá đủ từng thiết bị. Thiết bị hỏng sẽ tự tạo phiếu bảo trì.</p>
+            {checkin.details.length === 0 && (
+              <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                Phiếu này không có thiết bị chi tiết đính kèm. Bấm &ldquo;Xác nhận nghiệm thu&rdquo; để chốt hoàn trả phiếu.
+              </div>
+            )}
             {checkin.details.map((detail, index) => {
               const item = checkinItems[index];
               return (
@@ -445,11 +478,15 @@ function Modal({
   children,
   onClose,
   wide = false,
+  error,
+  conflicts = [],
 }: {
   title: string;
   children: React.ReactNode;
   onClose: () => void;
   wide?: boolean;
+  error?: string;
+  conflicts?: EquipmentConflict[];
 }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" role="presentation">
@@ -465,6 +502,25 @@ function Modal({
             <X className="h-5 w-5" />
           </button>
         </div>
+        {error && (
+          <div role="alert" className="mb-4 rounded-lg border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <p>{error}</p>
+                {conflicts.length > 0 && (
+                  <ul className="mt-2 list-inside list-disc">
+                    {conflicts.map((item) => (
+                      <li key={item.equipment_id}>
+                        {item.asset_code} — {item.reason}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
         {children}
       </div>
     </div>
