@@ -1,0 +1,83 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="6DpjQHHQq6VsnIXLdM8I">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="01qhXPApdUyB-JLJbKQn-1" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontStyle=1;fontSize=15;fillColor=#eff6ff;strokeColor=#1d4ed8;strokeWidth=2.5;" value="Club Equipment&lt;br&gt;Management System" vertex="1">
+          <mxGeometry height="220" width="220" x="440" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;" value="Club Member" vertex="1">
+          <mxGeometry height="70" width="160" x="20" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;" value="Logistics / Storekeeper" vertex="1">
+          <mxGeometry height="70" width="170" x="920" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontStyle=1;fontSize=14;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;" value="Club President&#xa;(Admin)" vertex="1">
+          <mxGeometry height="70" width="170" x="465" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-5" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#334155;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-1" value="Borrow Request &amp; Extension Details">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-6" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#334155;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-1" value="Equipment Issue Report">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-7" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#1d4ed8;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-2" value="Equipment Catalog &amp; Request Status">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="100" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-8" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#334155;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-1" value="Approval / Rejection Decision">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-9" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#334155;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-1" value="Check-out / Check-in &amp; Inspection Log">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="100" />
+              <mxPoint x="790" y="100" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-10" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#334155;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-1" value="Equipment &amp; Maintenance Records">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="160" />
+              <mxPoint x="810" y="160" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-11" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#1d4ed8;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-3" value="Pending Requests &amp; Overdue Alerts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1005" y="50" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-12" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#334155;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-1" value="User Roles &amp; Category Config">
+          <mxGeometry relative="1" x="0.4472" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="600" y="310" />
+              <mxPoint x="600" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="01qhXPApdUyB-JLJbKQn-13" edge="1" parent="1" source="01qhXPApdUyB-JLJbKQn-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.3;strokeColor=#1d4ed8;fontSize=11;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="01qhXPApdUyB-JLJbKQn-4" value="Usage Analytics &amp; Audit Reports">
+          <mxGeometry relative="1" x="0.3222" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="510" y="310" />
+              <mxPoint x="510" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
